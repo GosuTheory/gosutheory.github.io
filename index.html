@@ -204,6 +204,39 @@
             opacity: 0.8;
         }
 
+        /* Graffiti */
+        .graffiti {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            transform: rotate(-8deg);
+            text-shadow:
+                3px 3px 0px #ff0080,
+                6px 6px 0px rgba(0, 0, 0, 0.2),
+                2px 2px 10px rgba(255, 107, 107, 0.5);
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 0, 128, 0.1));
+            border-radius: 10px;
+            animation: spray 0.5s ease-in-out;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes spray {
+            0% {
+                opacity: 0;
+                transform: rotate(-8deg) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(-8deg) scale(1);
+            }
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero h1 {
@@ -229,6 +262,12 @@
 
             .skills-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .graffiti {
+                font-size: 1.5rem;
+                bottom: 10px;
+                right: 10px;
             }
         }
     </style>
@@ -305,5 +344,7 @@
             <p>&copy; 2024 GosuTheory. All rights reserved.</p>
         </div>
     </footer>
+
+    <div class="graffiti">Claude was here ✨</div>
 </body>
 </html>
